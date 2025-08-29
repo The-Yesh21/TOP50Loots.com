@@ -1,0 +1,3789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    
+    <!-- SEO Meta Tags -->
+    <title>{% if filter_type %}{{ filter_type }} Deals - Best Offers & Discounts{% else %}Best Deals - Flipkart & Amazon Offers{% endif %} | DealsHub</title>
+    <meta name="description" content="{% if filter_type %}Discover amazing {{ filter_type }} deals with up to 80% off. {{ deals|length }} verified offers from {{ filter_type }}.{% else %}Find the best deals from Flipkart and Amazon. {{ deals|length }} verified offers with huge discounts and free shipping.{% endif %}">
+    <meta name="keywords" content="{% if filter_type %}{{ filter_type }} deals, {{ filter_type }} offers, {{ filter_type }} discounts{% else %}deals, offers, discounts, flipkart deals, amazon deals{% endif %}, shopping, online shopping, best prices">
+    <meta name="author" content="DealsHub">
+    
+    <!-- Robots and SEO directives -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="revisit-after" content="1 days">
+    <meta name="rating" content="general">
+    <meta name="distribution" content="global">
+    <meta name="language" content="en">
+    <meta name="geo.region" content="IN">
+    <meta name="geo.country" content="India">
+    
+    <!-- Sitemap reference -->
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://www.google-analytics.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{% if filter_type %}{{ filter_type }} Deals{% else %}Best Deals{% endif %} - DealsHub">
+    <meta property="og:description" content="{% if filter_type %}{{ deals|length }} amazing {{ filter_type }} deals{% else %}{{ deals|length }} best deals from Flipkart & Amazon{% endif %} with huge discounts">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:site_name" content="DealsHub">
+    <meta property="og:locale" content="en_IN">
+    {% if deals and deals[0] and deals[0].image %}
+    <meta property="og:image" content="{{ deals[0].image if deals[0].image != 'Image not found' else deals[0].image_url if deals[0].image_url and deals[0].image_url != 'Image not found' else '/static/images/og-default.jpg' }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ deals[0].title if deals[0].title else deals[0].name }} - Best Deal">
+    {% else %}
+    <meta property="og:image" content="{{ request.url_root }}static/images/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DealsHub - Best Deals from Flipkart & Amazon">
+    {% endif %}
+    <meta property="og:updated_time" content="{{ moment().format('YYYY-MM-DDTHH:mm:ss') if moment is defined else '' }}">
+    <meta property="article:publisher" content="https://www.facebook.com/dealshub">
+    <meta property="fb:app_id" content="YOUR_FB_APP_ID">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dealshub">
+    <meta name="twitter:creator" content="@dealshub">
+    <meta name="twitter:title" content="{% if filter_type %}{{ filter_type }} Deals{% else %}Best Deals{% endif %} - DealsHub">
+    <meta name="twitter:description" content="{% if filter_type %}{{ deals|length }} amazing {{ filter_type }} deals{% else %}{{ deals|length }} best deals from Flipkart & Amazon{% endif %}">
+    {% if deals and deals[0] and deals[0].image %}
+    <meta name="twitter:image" content="{{ deals[0].image if deals[0].image != 'Image not found' else deals[0].image_url if deals[0].image_url and deals[0].image_url != 'Image not found' else '/static/images/twitter-default.jpg' }}">
+    <meta name="twitter:image:alt" content="{{ deals[0].title if deals[0].title else deals[0].name }} - Best Deal">
+    {% else %}
+    <meta name="twitter:image" content="{{ request.url_root }}static/images/twitter-default.jpg">
+    <meta name="twitter:image:alt" content="DealsHub - Best Deals from Flipkart & Amazon">
+    {% endif %}
+    <meta name="twitter:domain" content="{{ request.url_root | replace('http://', '') | replace('https://', '') | replace('/', '') }}">
+    
+    <!-- Additional Social Meta Tags -->
+    <meta property="article:author" content="DealsHub Team">
+    <meta property="article:section" content="{% if filter_type %}{{ filter_type }}{% else %}Deals{% endif %}">
+    <meta name="pinterest-rich-pin" content="true">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="msapplication-TileColor" content="#FFD700">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ request.url }}">
+    
+    <!-- Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "DealsHub",
+      "url": "{{ request.url_root }}",
+      "description": "Best deals aggregator from Flipkart and Amazon",
+      "sameAs": [
+        "https://www.facebook.com/dealshub",
+        "https://www.twitter.com/dealshub"
+      ]
+    }
+    </script>
+    
+    <!-- Structured Data - WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "DealsHub",
+      "url": "{{ request.url_root }}",
+      "description": "Find the best deals from Flipkart and Amazon",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ request.url_root }}?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <!-- Structured Data - BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ request.url_root }}"
+        }{% if filter_type %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "{{ filter_type }}",
+          "item": "{{ request.url_root }}{{ filter_type|lower }}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{ filter_type }} Deals",
+          "item": "{{ request.url }}"
+        }{% else %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All Deals",
+          "item": "{{ request.url }}"
+        }{% endif %}
+      ]
+    }
+    </script>
+    
+    {% if deals %}
+    <!-- Structured Data - ItemList for Deals -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "{% if filter_type %}{{ filter_type }} Deals{% else %}Best Deals{% endif %}",
+      "description": "{% if filter_type %}{{ deals|length }} {{ filter_type }} deals{% else %}{{ deals|length }} best deals from multiple platforms{% endif %}",
+      "numberOfItems": {{ deals|length }},
+      "itemListElement": [
+        {% for deal in deals[:20] %}
+        {
+          "@type": "ListItem",
+          "position": {{ loop.index }},
+          "item": {
+            "@type": "Product",
+            "name": "{{ deal.name|replace('"', '\"') }}",
+            {% if deal.price and deal.price not in ["Price not found", "Price not available"] %}
+            "offers": {
+              "@type": "Offer",
+              "price": "{{ deal.salePrice if deal.salePrice else deal.price }}",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "seller": {
+                "@type": "Organization",
+                "name": "{{ deal.platform }}"
+              }
+            },
+            {% endif %}
+            {% if deal.category %}
+            "category": "{{ deal.category }}",
+            {% endif %}
+            {% if deal.image_url and deal.image_url != "Image not found" %}
+            "image": "{{ deal.image_url }}",
+            {% endif %}
+            "url": "{{ deal.link if deal.link != 'Link not found' else '' }}"
+          }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
+    {% endif %}
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #FFC107;
+            --flipkart-color: #2874f0;
+            --amazon-color: #ff9900;
+            --background: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-card: 0 2px 16px rgba(0,0,0,0.06);
+            --radius: 24px;
+            --radius-small: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #FFD700;
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform: translateY(0);
+        }
+
+        .header.scrolled {
+            padding: 8px 20px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .header.scrolled .logo {
+            font-size: 18px;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: var(--transition);
+            background: none;
+            border: none;
+        }
+
+        .hamburger:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background: white;
+            margin: 2px 0;
+            border-radius: 2px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Header Banner - Sticky under header */
+        .header-banner-sticky {
+            position: sticky;
+            top: 70px; /* Height of main header */
+            z-index: 998;
+            width: 100%;
+            background: white;
+            transition: top 0.3s ease;
+            margin-bottom: 0;
+        }
+        
+        .header.scrolled ~ .header-banner-sticky {
+            top: 50px; /* Adjust for smaller scrolled header */
+        }
+        
+        .header-banner-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 125px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        /* Banner Picture Element */
+        .banner-picture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .banner-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .header-banner-container:hover .banner-image {
+            transform: scale(1.02);
+        }
+        
+        /* Banner Content Overlay */
+        .banner-content-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            z-index: 2;
+            color: white;
+        }
+        
+        .banner-text {
+            flex: 1;
+        }
+        
+        .banner-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+        
+        .banner-subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .banner-cta {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--primary-color);
+            color: #333;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: var(--transition-fast);
+        }
+        
+        .header-banner-container:hover .banner-cta {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .banner-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 4px 10px;
+        }
+        
+        .badge-text {
+            font-size: 10px;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        /* Banner Close Button */
+        .banner-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: var(--transition-fast);
+            z-index: 3;
+        }
+        
+        .banner-close:hover {
+            background: rgba(0,0,0,0.7);
+            transform: scale(1.1);
+        }
+        
+        /* SEO Fallback Content */
+        .banner-fallback {
+            padding: 16px 20px;
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .banner-fallback h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .banner-fallback p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .banner-fallback ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .banner-fallback li {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 4px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .banner-fallback li::before {
+            content: attr(data-icon);
+            position: absolute;
+            left: 0;
+            font-weight: 600;
+        }
+        
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .header-banner-container {
+                height: 140px;
+            }
+            
+            .banner-title {
+                font-size: 22px;
+            }
+            
+            .banner-subtitle {
+                font-size: 14px;
+            }
+            
+            .banner-cta {
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+            
+            .badge-text {
+                font-size: 11px;
+            }
+            
+            .banner-close {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-banner-container {
+                height: 100px;
+            }
+            
+            .banner-content-overlay {
+                padding: 12px 16px;
+            }
+            
+            .banner-title {
+                font-size: 16px;
+            }
+            
+            .banner-subtitle {
+                font-size: 11px;
+            }
+            
+            .banner-cta {
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+            
+            .badge-text {
+                font-size: 9px;
+            }
+        }
+        
+        /* Banner Animation on Load */
+        .header-banner-sticky {
+            animation: bannerSlideIn 0.5s ease-out;
+        }
+        
+        @keyframes bannerSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Banner Hover Effects */
+        .header-banner-container:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header-banner-container:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+        
+        /* Banner Close Animation */
+        .header-banner-sticky.closing {
+            animation: bannerSlideOut 0.3s ease-in forwards;
+        }
+        
+        @keyframes bannerSlideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+                height: 125px;
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+                height: 0;
+            }
+        }
+        
+        /* High DPI Display Optimization */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .banner-image {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 16px 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            min-width: 100px;
+        }
+
+        .nav-tab.active {
+            color: var(--primary-color);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            animation: tabSlide 0.3s ease;
+        }
+
+        @keyframes tabSlide {
+            from { width: 0; }
+            to { width: 30px; }
+        }
+
+        /* Content */
+        .content {
+            padding: 16px;
+            max-width: 100%;
+        }
+
+        /* Product Grid - Responsive Layout */
+        .deals-grid {
+            display: grid;
+            gap: 8px;
+            padding: 8px;
+            padding-bottom: 20px;
+            /* Default: 2 columns on narrow mobile */
+            grid-template-columns: repeat(2, 1fr);
+            /* Ensure cards maintain aspect ratio */
+            grid-auto-rows: min-content;
+        }
+        
+        /* Responsive grid columns */
+        @media (min-width: 480px) {
+            .deals-grid {
+                /* 3 columns on larger phones/small tablets */
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                padding: 12px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .deals-grid {
+                /* 4 columns on tablets */
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+                padding: 16px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .deals-grid {
+                /* 5 columns on desktop */
+                grid-template-columns: repeat(5, 1fr);
+                gap: 16px;
+                padding: 20px;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .deals-grid {
+                /* 6 columns on large desktop */
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        /* Deal Card */
+        .deal-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            transform: scale(1);
+            will-change: transform;
+            /* Remove fixed aspect ratio to allow content to flow naturally */
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deal-card:active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            /* Fixed aspect ratio container for consistent card heights */
+            aspect-ratio: 1 / 1;
+            position: relative;
+            overflow: hidden;
+            background: #FFFFFF;
+            min-height: 120px;
+            max-height: 160px;
+            flex: 0 0 auto;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+            transition: var(--transition);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .deal-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .platform-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 4px 8px;
+            border-radius: 16px;
+            font-size: 10px;
+            font-weight: 600;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-flipkart {
+            background: var(--flipkart-color);
+        }
+
+        .badge-amazon {
+            background: var(--amazon-color);
+        }
+
+        .card-content {
+            padding: 12px;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+
+        .product-name {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+            text-overflow: ellipsis;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .price-section {
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #27a844;
+            margin-bottom: 2px;
+        }
+
+        .discount {
+            font-size: 10px;
+            color: #dc3545;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Big Discount Badge */
+        .discount-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #dc3545;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+            z-index: 15;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Marketplace Icon */
+        .marketplace-icon {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .marketplace-icon img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+        .marketplace-icon i {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-top: 4px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 1px;
+        }
+
+        .star-svg {
+            width: 12px;
+            height: 12px;
+            fill: #ffa500;
+        }
+
+        .star-svg.empty {
+            fill: #e0e0e0;
+        }
+
+        .rating-text {
+            font-size: 11px;
+            color: #333;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .review-count {
+            color: var(--text-secondary);
+            font-size: 10px;
+            margin-left: 2px;
+        }
+
+        /* Buy Now Button */
+        .buy-now-btn {
+            width: 100%;
+            min-height: 48px; /* Increased height for better touch target */
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #333;
+            border: none;
+            border-radius: 24px; /* More rounded corners */
+            font-size: 15px; /* Slightly larger font */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px; /* Increased letter spacing */
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smoother transition */
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px; /* Increased gap */
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4); /* More prominent shadow */
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .buy-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .buy-now-btn:active {
+            transform: translateY(0);
+        }
+
+        .buy-now-btn:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        .buy-now-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .buy-now-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Why This Product Snippet */
+        .why-snippet {
+            font-size: 11px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+            margin-top: 6px;
+            font-style: italic;
+            padding: 4px 0;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* Skip to Content Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            z-index: 9999;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Keyboard Focus Styles */
+        .deal-card:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        .nav-tab:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        /* Screen Reader Only Text */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 4px 10px; /* Increased padding */
+            background: var(--primary-color-light); /* Use a defined light primary color */
+            color: var(--primary-color); /* Use primary color for text */
+            font-size: 11px; /* Slightly larger font */
+            font-weight: 600;
+            border-radius: 16px; /* More rounded corners */
+            margin-top: 6px; /* Increased margin */
+            text-transform: capitalize; /* Capitalize first letter */
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Subtle shadow */
+            transition: all 0.2s ease;
+        }
+
+        /* New Product Field Styles */
+        .rank-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+            border: 2px solid #fff;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-brand {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mrp {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-right: 4px;
+            display: inline-block;
+        }
+        
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .rating-section {
+            margin-top: 4px;
+        }
+
+        .rating {
+            font-size: 11px;
+            color: #ffa500;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .review-count {
+            color: var(--text-secondary);
+            font-size: 10px;
+            margin-left: 2px;
+        }
+
+        .why-text {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            font-style: italic;
+            line-height: 1.2;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Loading States */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Pull to Refresh */
+        .pull-refresh {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 16px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .pull-refresh.visible {
+            top: 20px;
+        }
+
+        /* Touch Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* No Deals State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Bottom Safe Area */
+        .bottom-safe {
+            height: env(safe-area-inset-bottom, 20px);
+        }
+
+        /* ===== HAMBURGER SIDE MENU ===== */
+        
+        /* Menu Overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            backdrop-filter: blur(2px);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Side Menu Panel */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            max-width: 85vw;
+            height: 100vh;
+            background: var(--background);
+            z-index: 2000;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .side-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Menu Header */
+        .menu-header {
+            padding: 20px;
+            background: var(--primary-color);
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70px;
+        }
+        
+        .menu-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .menu-close {
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: #333;
+        }
+        
+        .menu-close:hover {
+            background: rgba(0, 0, 0, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* Menu Content */
+        .menu-content {
+            flex: 1;
+            padding: 0;
+            overflow-y: auto;
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .menu-section:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-section-title {
+            padding: 16px 20px 8px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+        
+        /* Menu Items */
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .menu-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .menu-item.active {
+            background: rgba(255, 215, 0, 0.15);
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .menu-item.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-color);
+        }
+        
+        .menu-item-icon {
+            width: 20px;
+            margin-right: 12px;
+            text-align: center;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        .menu-item.active .menu-item-icon {
+            color: #333;
+        }
+        
+        .menu-item-text {
+            flex: 1;
+        }
+        
+        .menu-item-badge {
+            background: #dc3545;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 8px;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            justify-content: space-between;
+        }
+        
+        .theme-toggle-label {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+        
+        .theme-toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background: #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .theme-toggle-switch.active {
+            background: var(--primary-color);
+        }
+        
+        .theme-toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: var(--transition-fast);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theme-toggle-switch.active .theme-toggle-slider {
+            transform: translateX(22px);
+        }
+        
+        /* Menu Footer */
+        .menu-footer {
+            padding: 20px;
+            border-top: 1px solid #f0f0f0;
+            background: #f8f9fa;
+        }
+        
+        .menu-footer-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin: 0;
+        }
+        
+        /* Dark Theme Styles */
+        .dark-theme {
+            --background: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --shadow: 0 4px 20px rgba(0,0,0,0.3);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.4);
+            --shadow-card: 0 2px 16px rgba(0,0,0,0.2);
+        }
+        
+        .dark-theme .header {
+            background: #1a1a1a;
+        }
+        
+        .dark-theme .logo {
+            color: var(--primary-color);
+        }
+        
+        .dark-theme .hamburger span {
+            background: var(--primary-color);
+        }
+        
+        .dark-theme .nav-tabs {
+            background: var(--card-bg);
+            border-bottom: 1px solid #333;
+        }
+        
+        .dark-theme .nav-tab {
+            color: var(--text-secondary);
+        }
+        
+        .dark-theme .nav-tab.active {
+            color: var(--primary-color);
+        }
+        
+        .dark-theme .side-menu {
+            background: var(--background);
+            border-right: 1px solid #333;
+        }
+        
+        .dark-theme .menu-section {
+            border-bottom: 1px solid #333;
+        }
+        
+        .dark-theme .menu-footer {
+            background: #1a1a1a;
+            border-top: 1px solid #333;
+        }
+        
+        .dark-theme .consent-modal {
+            background: rgba(18, 18, 18, 0.95);
+            color: var(--text-primary);
+        }
+        
+        .dark-theme .ad-banner {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1e1e1e 100%);
+            border-color: #333;
+            color: var(--text-primary);
+        }
+        
+        /* Responsive Menu */
+        @media (max-width: 480px) {
+            .side-menu {
+                width: 300px;
+                max-width: 90vw;
+            }
+            
+            .menu-header {
+                padding: 16px;
+            }
+            
+            .menu-logo {
+                font-size: 18px;
+            }
+        }
+        
+        /* Country Selector Styles */
+        .country-selector {
+            position: relative;
+        }
+        
+        .country-item {
+            position: relative;
+            transition: var(--transition-fast);
+        }
+        
+        .country-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .country-item.active {
+            background: rgba(255, 215, 0, 0.15);
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .country-item.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-color);
+        }
+        
+        .country-item.loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .country-flag {
+            width: 20px;
+            margin-right: 12px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .menu-item-badge.loading {
+            background: #6c757d;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        /* Loading and Animation States */
+        .deals-grid.loading {
+            opacity: 0.5;
+            pointer-events: none;
+            position: relative;
+        }
+        
+        .deals-grid.loading::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            margin: -20px 0 0 -20px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 100;
+        }
+        
+        .filter-loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            z-index: 2001;
+            display: none;
+            text-align: center;
+        }
+        
+        .filter-loading.show {
+            display: block;
+        }
+        
+        .filter-loading-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        .filter-loading-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Enhanced Animation Classes */
+        .deal-card.fade-out {
+            animation: cardFadeOut 0.3s ease forwards;
+        }
+        
+        .deal-card.fade-in {
+            animation: cardFadeIn 0.4s ease forwards;
+        }
+        
+        .deal-card.slide-out-left {
+            animation: slideOutLeft 0.3s ease forwards;
+        }
+        
+        .deal-card.slide-in-right {
+            animation: slideInRight 0.4s ease forwards;
+        }
+        
+        .deal-card.scale-out {
+            animation: scaleOut 0.2s ease forwards;
+        }
+        
+        .deal-card.scale-in {
+            animation: scaleIn 0.4s ease forwards;
+        }
+        
+        /* Keyframe Animations for Filtering */
+        @keyframes cardFadeOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(-10px) scale(0.95); }
+        }
+        
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes slideOutLeft {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-100px); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes scaleOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.8); }
+        }
+        
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Filter Transition Overlay */
+        .filter-transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+        
+        .filter-transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Menu Animation on First Load */
+        .menu-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft 0.3s ease forwards;
+        }
+        
+        .side-menu.active .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .side-menu.active .menu-item:nth-child(2) { animation-delay: 0.15s; }
+        .side-menu.active .menu-item:nth-child(3) { animation-delay: 0.2s; }
+        .side-menu.active .menu-item:nth-child(4) { animation-delay: 0.25s; }
+        .side-menu.active .menu-item:nth-child(5) { animation-delay: 0.3s; }
+        .side-menu.active .menu-item:nth-child(6) { animation-delay: 0.35s; }
+        .side-menu.active .menu-item:nth-child(7) { animation-delay: 0.4s; }
+        .side-menu.active .menu-item:nth-child(8) { animation-delay: 0.45s; }
+        .side-menu.active .menu-item:nth-child(9) { animation-delay: 0.5s; }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .deals-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 16px;
+            }
+            
+            .card-image {
+                max-height: 180px;
+                min-height: 140px;
+            }
+            
+            .product-name {
+                font-size: 14px;
+            }
+            
+            .deal-card {
+                min-height: 380px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .card-image {
+                max-height: 140px;
+                min-height: 120px;
+            }
+            
+            .deal-card {
+                min-height: 320px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-image {
+                max-height: 120px;
+                min-height: 100px;
+            }
+            
+            .deal-card {
+                min-height: 300px;
+            }
+            
+            .product-name {
+                font-size: 11px;
+                -webkit-line-clamp: 2;
+            }
+        }
+
+        /* Force white background - no dark mode */
+        body {
+            background: #FFFFFF !important;
+        }
+        
+        .deal-card {
+            background: #FFFFFF !important;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 2px;
+        }
+
+        /* Ad Banner Styles */
+        .ad-banner {
+            width: 100%;
+            max-width: 414px;
+            height: 125px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 1px solid #dee2e6;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 16px auto;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .ad-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .ad-banner.top-promo {
+            max-width: 100%;
+            height: 100px;
+            margin: 12px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .ad-content {
+            text-align: center;
+            padding: 16px;
+            width: 100%;
+        }
+
+        .ad-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: inherit;
+        }
+
+        .ad-subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .ad-cta {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .sponsored-label {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ad-banner.top-promo .sponsored-label {
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Grid item for ad placement */
+        .ad-grid-item {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin: 8px 0;
+        }
+
+        /* Responsive ad adjustments */
+        @media (min-width: 768px) {
+            .ad-banner {
+                max-width: 600px;
+                height: 140px;
+            }
+            
+            .ad-banner.top-promo {
+                height: 120px;
+            }
+            
+            .ad-title {
+                font-size: 18px;
+            }
+            
+            .ad-subtitle {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ad-banner {
+                height: 100px;
+            }
+            
+            .ad-banner.top-promo {
+                height: 80px;
+            }
+            
+            .ad-title {
+                font-size: 14px;
+            }
+            
+            .ad-subtitle {
+                font-size: 11px;
+            }
+        }
+    </style>
+    
+    <!-- Cookie Consent Modal Styles -->
+    <style>
+        .consent-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            padding: 16px;
+            z-index: 2000;
+            display: none;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            border-top: 3px solid var(--primary-color);
+        }
+        
+        .consent-modal.show {
+            transform: translateY(0);
+            display: block;
+        }
+        
+        .consent-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .consent-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .consent-text {
+            font-size: 14px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        
+        .consent-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .consent-button {
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .consent-accept {
+            background: var(--primary-color);
+            color: #333;
+        }
+        
+        .consent-accept:hover {
+            background: var(--secondary-color);
+        }
+        
+        .consent-reject {
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+        
+        .consent-reject:hover {
+            background: #e9ecef;
+        }
+        
+        .consent-settings {
+            background: transparent;
+            color: #666;
+            text-decoration: underline;
+            padding: 8px 0;
+        }
+        
+        .consent-details {
+            display: none;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+        
+        .consent-details.show {
+            display: block;
+        }
+        
+        .consent-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .consent-checkbox input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        
+        .consent-checkbox label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to Content Link -->
+    <a href="#content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <div class="header" id="header">
+        <div class="header-content">
+            <a href="/" class="logo">
+                Top50Loots.com
+            </a>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Header Banner - Immediately under header -->
+            
+            <!-- Banner Content Overlay -->
+            
+            <!-- Fallback Content for SEO/Accessibility -->
+            <noscript>
+                <div class="banner-fallback">
+                    <h2>🛒 Best Deals Available Now!</h2>
+                    <p>Discover amazing discounts up to 80% off on electronics, fashion, home appliances and more from top brands. Browse verified deals from Flipkart and Amazon with free shipping and easy returns.</p>
+                    <ul>
+                        <li>✅ Verified authentic deals only</li>
+                        <li>🚚 Free shipping on most items</li>
+                        <li>💳 Secure payment options</li>
+                        <li>🔄 Easy returns & exchanges</li>
+                    </ul>
+                </div>
+            </noscript>
+            
+            <!-- Close button for banner (optional) -->
+            <button class="banner-close" onclick="closeBanner()" aria-label="Close promotional banner">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Navigation Tabs -->
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    
+    <!-- Side Menu -->
+    <nav class="side-menu" id="sideMenu" role="navigation" aria-label="Main navigation">
+        <!-- Menu Header -->
+        <div class="menu-header">
+            <div class="menu-logo">
+                <i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>
+                Top50Loots
+            </div>
+            <button class="menu-close" id="menuClose" aria-label="Close menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Menu Content -->
+        <div class="menu-content">
+            <!-- Categories Section -->
+            <div class="menu-section">
+                <h3 class="menu-section-title">Categories</h3>
+                
+                <button class="menu-item active" data-filter="all" role="menuitem">
+                    <i class="fas fa-th-large menu-item-icon"></i>
+                    <span class="menu-item-text">All Deals</span>
+                </button>
+                
+                <button class="menu-item" data-filter="mobiles" role="menuitem">
+                    <i class="fas fa-mobile-alt menu-item-icon"></i>
+                    <span class="menu-item-text">Mobiles</span>
+                </button>
+                
+                <button class="menu-item" data-filter="electronics" role="menuitem">
+                    <i class="fas fa-laptop menu-item-icon"></i>
+                    <span class="menu-item-text">Electronics</span>
+                    <span class="menu-item-badge">Hot</span>
+                </button>
+                
+                <button class="menu-item" data-filter="fashion" role="menuitem">
+                    <i class="fas fa-tshirt menu-item-icon"></i>
+                    <span class="menu-item-text">Fashion</span>
+                </button>
+                
+                <button class="menu-item" data-filter="kitchen & home appliances" role="menuitem">
+                    <i class="fas fa-blender menu-item-icon"></i>
+                    <span class="menu-item-text">Kitchen & Home Appliances</span>
+                </button>
+                
+                <button class="menu-item" data-filter="headphones" role="menuitem">
+                    <i class="fas fa-headphones menu-item-icon"></i>
+                    <span class="menu-item-text">Headphones</span>
+                </button>
+                
+                <button class="menu-item" data-filter="watches" role="menuitem">
+                    <i class="fas fa-watch menu-item-icon"></i>
+                    <span class="menu-item-text">Watches</span>
+                </button>
+                
+                <button class="menu-item" data-filter="grocery" role="menuitem">
+                    <i class="fas fa-shopping-cart menu-item-icon"></i>
+                    <span class="menu-item-text">Grocery</span>
+                </button>
+                
+                <button class="menu-item" data-filter="beauty and personal care" role="menuitem">
+                    <i class="fas fa-heart menu-item-icon"></i>
+                    <span class="menu-item-text">Beauty & Personal Care</span>
+                </button>
+                
+                <button class="menu-item" data-filter="food and health" role="menuitem">
+                    <i class="fas fa-apple-alt menu-item-icon"></i>
+                    <span class="menu-item-text">Food and Health</span>
+                </button>
+                
+                <button class="menu-item" data-filter="sports" role="menuitem">
+                    <i class="fas fa-dumbbell menu-item-icon"></i>
+                    <span class="menu-item-text">Sports</span>
+                </button>
+                
+                <button class="menu-item" data-filter="furniture" role="menuitem">
+                    <i class="fas fa-couch menu-item-icon"></i>
+                    <span class="menu-item-text">Furniture</span>
+                </button>
+                
+                <button class="menu-item" data-filter="home" role="menuitem">
+                    <i class="fas fa-home menu-item-icon"></i>
+                    <span class="menu-item-text">Home</span>
+                </button>
+            </div>
+            
+            <!-- Settings Section -->
+            <div class="menu-section">
+                <h3 class="menu-section-title">Preferences</h3>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <div class="theme-toggle-label">
+                        <i class="fas fa-palette" style="margin-right: 8px;"></i>
+                        Dark Theme
+                    </div>
+                    <div class="theme-toggle-switch" id="themeToggle">
+                        <div class="theme-toggle-slider"></div>
+                    </div>
+                </div>
+                
+                <button class="menu-item" onclick="location.reload()" role="menuitem">
+                    <i class="fas fa-sync-alt menu-item-icon"></i>
+                    <span class="menu-item-text">Refresh Deals</span>
+                </button>
+                
+                <button class="menu-item" onclick="window.open('/about', '_blank')" role="menuitem">
+                    <i class="fas fa-info-circle menu-item-icon"></i>
+                    <span class="menu-item-text">About Us</span>
+                </button>
+                
+                <button class="menu-item" onclick="window.open('/contact', '_blank')" role="menuitem">
+                    <i class="fas fa-envelope menu-item-icon"></i>
+                    <span class="menu-item-text">Contact</span>
+                </button>
+                
+                <!-- Country Selection -->
+                <div class="menu-section">
+                    <h3 class="menu-section-title">Region</h3>
+                    <div class="country-selector">
+                        <button class="menu-item country-item active" data-country="in" role="menuitem">
+                            <div class="country-flag">🇮🇳</div>
+                            <span class="menu-item-text">India</span>
+                            <span class="menu-item-badge" id="indiaCount">{{ deals|length if deals else 0 }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Footer -->
+        <div class="menu-footer">
+            <p class="menu-footer-text">
+                <i class="fas fa-heart" style="color: #ff6b6b; margin: 0 4px;"></i>
+                Made with love for deal hunters
+                <br>
+                <small>&copy; 2024 Top50Loots.com</small>
+            </p>
+        </div>
+    </nav>
+
+    <!-- Filter Loading Indicator -->
+    <div class="filter-loading" id="filterLoading">
+        <div class="filter-loading-spinner"></div>
+        <div class="filter-loading-text">Loading deals...</div>
+    </div>
+    
+    <!-- Filter Transition Overlay -->
+    <div class="filter-transition-overlay" id="filterOverlay"></div>
+
+    <!-- Pull to Refresh Indicator -->
+    <div class="pull-refresh" id="refreshIndicator">
+        <i class="fas fa-sync-alt"></i>
+    </div>
+
+    <!-- SEO-friendly content for crawlers -->
+    <main class="content" id="content" role="main">
+        <!-- Breadcrumb for SEO -->
+        <nav aria-label="Breadcrumb" style="padding: 8px 0; font-size: 14px; color: #666;">
+            <ol style="list-style: none; display: flex; gap: 8px; margin: 0; padding: 0;">
+                <li><a href="/" style="color: #666; text-decoration: none;">Home</a></li>
+                <li>›</li>
+                {% if filter_type %}
+                <li><a href="/{{ filter_type|lower }}" style="color: #666; text-decoration: none;">{{ filter_type }}</a></li>
+                <li>›</li>
+                <li style="color: #333;">{{ filter_type }} Deals</li>
+                {% else %}
+                <li style="color: #333;">All Deals</li>
+                {% endif %}
+            </ol>
+        </nav>
+        
+        <!-- Page heading for SEO -->
+        <header style="margin: 16px 0;">
+            <h1 style="font-size: 24px; margin: 0; color: #333;">{% if filter_type %}{{ filter_type }} Deals{% else %}Best Deals from Flipkart & Amazon{% endif %}</h1>
+            <p style="margin: 8px 0 0 0; color: #666; font-size: 14px;">
+                {% if filter_type %}
+                Discover {{ deals|length }} amazing {{ filter_type }} deals with huge discounts. Save up to 80% on top brands.
+                {% else %}
+                Find {{ deals|length }} best deals from Flipkart and Amazon. Verified offers with free shipping and great discounts.
+                {% endif %}
+            </p>
+        </header>
+        
+        <!-- Results Count Display -->
+        <div style="margin: 8px 0; padding: 0 8px;">
+            <span id="resultsCount" style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">
+                {% if filter_type %}
+                {{ deals|length }} {{ filter_type }} deals found
+                {% else %}
+                {{ deals|length }} All deals found
+                {% endif %}
+            </span>
+        </div>
+        
+        {% if deals %}
+        <!-- Top Promo Banner - AdSense-ready -->
+        <div class="ad-banner top-promo" 
+             onclick="openAd('https://example.com/promo')"
+             data-ad-slot="header-promo"
+             data-ad-format="banner"
+             data-ad-layout="wide"
+             data-ad-client="ca-pub-xxxxxxxxxxxxxxxx">
+            <!-- Ad placeholder that will be replaced by AdSense -->
+            <div class="ad-placeholder" data-ad-status="placeholder">
+                <div class="sponsored-label">Sponsored</div>
+                <div class="ad-content">
+                    <div class="ad-title">🚀 Super Sale - Up to 70% Off!</div>
+                    <div class="ad-subtitle">Limited time offer on electronics & fashion</div>
+                    <div class="ad-cta">Shop Now</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Category summary for SEO -->
+        <section aria-label="Deal Categories" style="margin: 16px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; display: none;" id="seo-categories">
+            <h2 style="font-size: 16px; margin: 0 0 8px 0;">Available Categories:</h2>
+            <ul style="list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0;">
+                {% set categories = deals|map(attribute='category')|select|unique|list %}
+                {% for category in categories %}
+                <li><span style="background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-size: 12px;">{{ category }}</span></li>
+                {% endfor %}
+            </ul>
+        </section>
+        
+        <!-- Deals Grid -->
+        <section aria-label="Deals List">
+            <!-- Sort deals by discount percentage for ranking -->
+            {% set sorted_deals = deals | sort(attribute='discount', reverse=true) if deals else [] %}
+            <div class="deals-grid" id="dealsGrid">
+            {% for deal in sorted_deals %}
+            <!-- Insert ad banner after every 6 deals -->
+            {% if loop.index0 % 6 == 0 and loop.index0 > 0 %}
+                <div class="ad-grid-item">
+                    <div class="ad-banner" 
+                         onclick="openAd('https://example.com/ad{{ ((loop.index0 / 6)|int) }}')"
+                         data-ad-slot="in-content-{{ ((loop.index0 / 6)|int) }}"
+                         data-ad-format="rectangle"
+                         data-ad-layout="auto"
+                         data-ad-client="ca-pub-xxxxxxxxxxxxxxxx">
+                        <div class="sponsored-label">Sponsored</div>
+                        <div class="ad-content">
+                            <div class="ad-title">
+                                {% set ad_titles = [
+                                    '📱 Latest Smartphones - 50% Off!',
+                                    '👕 Fashion Sale - Up to 60% Off!',
+                                    '🏠 Home Appliances - Best Prices!',
+                                    '💻 Electronics Mega Sale!',
+                                    '💄 Beauty Products - Extra 40% Off!',
+                                    '✨ Premium Brands - Huge Savings!'
+                                ] %}
+                                {{ ad_titles[((loop.index0 / 6)|int - 1) % ad_titles|length] }}
+                            </div>
+                            <div class="ad-subtitle">Don't miss out on these amazing deals</div>
+                            <div class="ad-cta">Shop Now</div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <article class="deal-card" 
+                     tabindex="0"
+                     role="article"
+                     aria-label="{{ deal.title if deal.title else deal.name }} deal from {{ deal.marketplace if deal.marketplace else deal.platform }}"
+                     data-marketplace="{{ deal.marketplace|lower if deal.marketplace else 'amazon' }}" 
+                     data-category="{{ deal.category|lower if deal.category else '' }}"
+                     data-title="{{ deal.title|lower if deal.title else deal.name|lower if deal.name else '' }}" 
+                     data-brand="{{ deal.brand|lower if deal.brand else '' }}"
+                     data-rank="{{ deal.rank if deal.rank else loop.index }}">
+                
+                <div class="card-image">
+                    {% if deal.image and deal.image != "Image not found" %}
+                    <img src="{{ deal.image }}" 
+                         alt="{{ deal.title if deal.title else deal.name }} - Available on {{ deal.marketplace if deal.marketplace else deal.platform }}" 
+                         class="product-img" 
+                         loading="lazy"
+                         title="{{ deal.title if deal.title else deal.name }}">
+                    {% elif deal.image_url and deal.image_url != "Image not found" %}
+                    <img src="{{ deal.image_url }}" 
+                         alt="{{ deal.title if deal.title else deal.name }} - Available on {{ deal.marketplace if deal.marketplace else deal.platform }}" 
+                         class="product-img" 
+                         loading="lazy"
+                         title="{{ deal.title if deal.title else deal.name }}">
+                    {% else %}
+                    <div class="product-img" 
+                         style="display: flex; align-items: center; justify-content: center; color: #ccc;"
+                         role="img"
+                         aria-label="Product image not available">
+                        <i class="fas fa-image" style="font-size: 32px;" aria-hidden="true"></i>
+                        <span class="sr-only">Product image not available</span>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Big Discount Badge (if discount > 50%) -->
+                    {% if deal.discount and deal.discount not in ["No discount", "No discount info"] %}
+                    {% set discount_clean = deal.discount|replace('%', '')|replace(' OFF', '')|replace('OFF', '')|trim %}
+                    {% if discount_clean|length > 0 and discount_clean|int >= 50 %}
+                    <div class="discount-badge" 
+                         aria-label="{{ discount_clean }}% discount available"
+                         title="Save {{ discount_clean }}%!">
+                        <span class="sr-only">Big discount:</span>{{ discount_clean }}% OFF
+                    </div>
+                    {% endif %}
+                    {% endif %}
+                    
+                    <!-- Marketplace Icon (bottom-right) -->
+                    <div class="marketplace-icon" 
+                         title="Available on {{ deal.marketplace if deal.marketplace else deal.platform }}"
+                         aria-label="Available on {{ deal.marketplace if deal.marketplace else deal.platform }}">
+                        {% if deal.marketplaceLogo %}
+                        <img src="{{ deal.marketplaceLogo }}" 
+                             alt="{{ deal.marketplace }} logo" 
+                             title="{{ deal.marketplace }}">
+                        {% elif deal.marketplace == 'Flipkart' or deal.platform == 'Flipkart' %}
+                        <i class="fas fa-store" 
+                           aria-hidden="true" 
+                           style="color: var(--flipkart-color);"></i>
+                        <span class="sr-only">Flipkart</span>
+                        {% else %}
+                        <i class="fab fa-amazon" 
+                           aria-hidden="true" 
+                           style="color: var(--amazon-color);"></i>
+                        <span class="sr-only">Amazon</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    <!-- Product Title/Name with accessibility -->
+                    <div class="product-name" 
+                         aria-label="{{ deal.title if deal.title else deal.name }}"
+                         title="{{ deal.title if deal.title else deal.name }}">{{ deal.title if deal.title else deal.name }}</div>
+                    
+                    <!-- Brand (if available) -->
+                    {% if deal.brand %}
+                    <div class="product-brand">{{ deal.brand }}</div>
+                    {% endif %}
+                    
+                    <!-- Price Section -->
+                    <div class="price-section">
+                        <div class="price-row">
+                            {% if deal.salePrice %}
+                            <span class="price" data-currency="INR">₹{{ "{:,.0f}".format(deal.salePrice) }}</span>
+                            {% elif deal.price and deal.price not in ["Price not found", "Price not available"] %}
+                            <span class="price" data-currency="INR">₹{{ deal.price }}</span>
+                            {% endif %}
+                            
+                            <!-- MRP (crossed out if different from sale price) -->
+                            {% if deal.mrp and deal.salePrice and deal.mrp != deal.salePrice %}
+                            <span class="mrp" data-currency="INR" aria-label="Original price ₹{{ '{:,.0f}'.format(deal.mrp) }}">₹{{ "{:,.0f}".format(deal.mrp) }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Discount Percentage -->
+                        {% if deal.discount and deal.discount not in ["No discount", "No discount info"] %}
+                        <div class="discount">{{ deal.discount }}{% if '%' not in deal.discount|string %}%{% endif %} OFF</div>
+                        {% endif %}
+                        
+                        <!-- SVG Star Rating -->
+                        <div class="star-rating">
+                            {% if deal.rating and deal.rating != "No rating" and deal.rating > 0 %}
+                            {% set rating_value = deal.rating|float %}
+                            <div class="stars" aria-label="{{ rating_value }} out of 5 stars">
+                                {% for i in range(5) %}
+                                <svg class="star-svg{% if i < rating_value|int %} filled{% else %} empty{% endif %}" 
+                                     aria-hidden="true" 
+                                     viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                {% endfor %}
+                            </div>
+                            <span class="rating-text">
+                                {{ "%.1f"|format(rating_value) }}
+                                {% if deal.reviews %}
+                                · <span class="review-count">{{ "{:,}".format(deal.reviews|int) if deal.reviews|int > 0 else deal.reviews }}</span> reviews
+                                {% endif %}
+                            </span>
+                            <span class="sr-only">{{ rating_value }} out of 5 stars{% if deal.reviews %} based on {{ deal.reviews }} reviews{% endif %}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Why Text (Deal Highlight) -->
+                    {% if deal.whyText %}
+                    <div class="why-text">{{ deal.whyText }}</div>
+                    {% endif %}
+                    
+                    <!-- Buy Now Button (≥44×44 px touch target) -->
+                    <button class="buy-now-btn" 
+                            onclick="buyNow('{{ deal.url if deal.url else deal.link }}', event)"
+                            aria-label="Buy {{ deal.title if deal.title else deal.name }} now"
+                            title="Buy this product on {{ deal.marketplace if deal.marketplace else deal.platform }}">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                        <span>Buy Now</span>
+                    </button>
+                    
+                    <!-- Why this product? snippet -->
+                    {% if deal.whyText %}
+                    <div class="why-snippet" 
+                         aria-label="Product highlight: {{ deal.whyText }}"
+                         title="Why this product? {{ deal.whyText }}">
+                        <span class="sr-only">Why this product? </span>{{ deal.whyText }}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Category Tag -->
+                    {% if deal.category %}
+                    <div class="category-tag">{{ deal.category }}</div>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h3>No deals found</h3>
+            <p>Try running your scraper to fetch some deals!</p>
+        </div>
+        {% endif %}
+        
+        <div class="bottom-safe"></div>
+    </div>
+    
+    <!-- Cookie Consent Modal -->
+    <div class="consent-modal" id="consentModal">
+        <div class="consent-content">
+            <div class="consent-title">
+                <i class="fas fa-cookie-bite" style="margin-right: 8px; color: var(--primary-color);"></i>
+                We Value Your Privacy
+            </div>
+            <div class="consent-text">
+                We use cookies and similar technologies to enhance your browsing experience, analyze traffic patterns, and provide personalized content. By clicking "Accept All", you consent to our use of cookies.
+            </div>
+            <div class="consent-buttons">
+                <button class="consent-button consent-accept" onclick="acceptCookies()">Accept All</button>
+                <button class="consent-button consent-reject" onclick="rejectCookies()">Reject All</button>
+                <button class="consent-button consent-settings" onclick="toggleSettings()">Customize</button>
+            </div>
+            <div class="consent-details" id="consentDetails">
+                <div class="consent-checkbox">
+                    <input type="checkbox" id="essential" checked disabled>
+                    <label for="essential">Essential cookies (Required for site functionality)</label>
+                </div>
+                <div class="consent-checkbox">
+                    <input type="checkbox" id="analytics">
+                    <label for="analytics">Analytics cookies (Help us improve our site)</label>
+                </div>
+                <div class="consent-checkbox">
+                    <input type="checkbox" id="marketing">
+                    <label for="marketing">Marketing cookies (Personalized ads and content)</label>
+                </div>
+                <div class="consent-buttons" style="margin-top: 16px;">
+                    <button class="consent-button consent-accept" onclick="saveCustomSettings()">Save Preferences</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Analytics Placeholder Scripts -->
+    <!-- Google Analytics Placeholder -->
+    <script>
+        // Google Analytics Placeholder - Replace with actual GA4 code
+        // window.dataLayer = window.dataLayer || [];
+        // function gtag(){dataLayer.push(arguments);}
+        // gtag('js', new Date());
+        // gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    
+    <!-- Google AdSense Placeholder -->
+    <script async>
+        // AdSense Auto Ads Placeholder - Replace with actual AdSense code
+        // (adsbygoogle = window.adsbygoogle || []).push({
+        //     google_ad_client: "ca-pub-XXXXXXXXXX",
+        //     enable_page_level_ads: true
+        // });
+    </script>
+
+    <script>
+        // Touch Ripple Effect
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        // Add ripple to all clickable elements
+        document.querySelectorAll('.deal-card, .nav-tab').forEach(el => {
+            el.addEventListener('click', createRipple);
+        });
+
+        // Tab Navigation with enhanced animations
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active tab
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update corresponding menu item
+                document.querySelectorAll('.menu-item[data-filter]').forEach(mi => {
+                    if (mi.getAttribute('data-filter') === filter) {
+                        document.querySelectorAll('.menu-item[data-filter]').forEach(m => m.classList.remove('active'));
+                        mi.classList.add('active');
+                    }
+                });
+                
+                // Filter deals with animation based on tab position
+                const tabIndex = Array.from(this.parentElement.children).indexOf(this);
+                const animationTypes = ['fade', 'slide', 'scale'];
+                const animationType = animationTypes[tabIndex % animationTypes.length];
+                
+                filterDeals(filter, animationType);
+                
+                // Haptic feedback (if supported)
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            });
+        });
+
+        // Advanced filter deals with multiple animation types
+        function filterDeals(filter, animationType = 'fade') {
+            const cards = document.querySelectorAll('.deal-card');
+            const visibleCards = [];
+            const hiddenCards = [];
+            
+            // Categorize cards
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                let shouldShow = false;
+                
+                if (filter === 'all') {
+                    shouldShow = true;
+                } else if (category) {
+                    // Normalize both category and filter for comparison
+                    const normalizedCategory = category.toLowerCase().trim();
+                    const normalizedFilter = filter.toLowerCase().trim();
+                    
+                    // Direct match or partial match for complex category names
+                    shouldShow = normalizedCategory === normalizedFilter || 
+                                normalizedCategory.includes(normalizedFilter) ||
+                                normalizedFilter.includes(normalizedCategory);
+                }
+                
+                if (shouldShow) {
+                    visibleCards.push(card);
+                } else {
+                    hiddenCards.push(card);
+                }
+            });
+            
+            // Sort visible cards by discount/price for better relevance in filtered view
+            if (filter !== 'all' && visibleCards.length > 0) {
+                visibleCards.sort((a, b) => {
+                    // Primary sort: by discount percentage (higher discount first)
+                    const discountA = extractDiscountValue(a);
+                    const discountB = extractDiscountValue(b);
+                    
+                    if (discountA !== discountB) {
+                        return discountB - discountA; // Higher discount first
+                    }
+                    
+                    // Secondary sort: by price (lower price first)
+                    const priceA = extractPrice(a);
+                    const priceB = extractPrice(b);
+                    
+                    if (priceA !== priceB) {
+                        return priceA - priceB; // Lower price first
+                    }
+                    
+                    // Tertiary sort: by rating (higher rating first)
+                    const ratingA = extractRating(a);
+                    const ratingB = extractRating(b);
+                    
+                    return ratingB - ratingA; // Higher rating first
+                });
+            }
+            
+            // Animate out hidden cards first
+            hideCards(hiddenCards, animationType).then(() => {
+                // Reorder visible cards in the DOM before showing them
+                if (filter !== 'all' && visibleCards.length > 0) {
+                    reorderCardsInDOM(visibleCards);
+                }
+                
+                // Then animate in visible cards
+                showCards(visibleCards, animationType);
+                
+                // Update URL without page reload
+                updateUrlFilter(filter);
+                
+                // Update results count
+                updateResultsCount(visibleCards.length, filter);
+                
+                // Track filter usage
+                if (window.trackEvent) {
+                    trackEvent('Filter', 'category_change', filter);
+                }
+            });
+        }
+        
+        // Hide cards with specified animation
+        function hideCards(cards, animationType) {
+            return new Promise(resolve => {
+                if (cards.length === 0) {
+                    resolve();
+                    return;
+                }
+                
+                let completed = 0;
+                const animationClass = getHideAnimationClass(animationType);
+                
+                cards.forEach((card, index) => {
+                    // Reset classes
+                    card.className = card.className.replace(/\b(fade-out|fade-in|slide-out-left|slide-in-right|scale-out|scale-in)\b/g, '');
+                    
+                    setTimeout(() => {
+                        card.classList.add(animationClass);
+                        
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                            completed++;
+                            if (completed === cards.length) {
+                                resolve();
+                            }
+                        }, getAnimationDuration(animationClass));
+                    }, index * 30); // Stagger animation
+                });
+            });
+        }
+        
+        // Show cards with specified animation
+        function showCards(cards, animationType) {
+            const animationClass = getShowAnimationClass(animationType);
+            
+            cards.forEach((card, index) => {
+                // Reset classes and show card
+                card.className = card.className.replace(/\b(fade-out|fade-in|slide-out-left|slide-in-right|scale-out|scale-in)\b/g, '');
+                card.style.display = 'block';
+                
+                setTimeout(() => {
+                    card.classList.add(animationClass);
+                }, index * 50); // Stagger animation
+            });
+        }
+        
+        // Get animation class for hiding cards
+        function getHideAnimationClass(type) {
+            switch (type) {
+                case 'slide': return 'slide-out-left';
+                case 'scale': return 'scale-out';
+                case 'fade':
+                default: return 'fade-out';
+            }
+        }
+        
+        // Get animation class for showing cards
+        function getShowAnimationClass(type) {
+            switch (type) {
+                case 'slide': return 'slide-in-right';
+                case 'scale': return 'scale-in';
+                case 'fade':
+                default: return 'fade-in';
+            }
+        }
+        
+        // Get animation duration in milliseconds
+        function getAnimationDuration(animationClass) {
+            switch (animationClass) {
+                case 'fade-out': return 300;
+                case 'slide-out-left': return 300;
+                case 'scale-out': return 200;
+                default: return 300;
+            }
+        }
+        
+        // Update URL without page reload
+        function updateUrlFilter(filter) {
+            const url = new URL(window.location);
+            if (filter === 'all') {
+                url.searchParams.delete('category');
+            } else {
+                url.searchParams.set('category', filter);
+            }
+            history.pushState(null, '', url);
+        }
+        
+        // Update results count display
+        function updateResultsCount(count, filter) {
+            const countElement = document.getElementById('resultsCount');
+            if (countElement) {
+                const filterName = filter === 'all' ? 'All' : filter.charAt(0).toUpperCase() + filter.slice(1);
+                countElement.textContent = `${count} ${filterName} deals found`;
+            }
+        }
+        
+        // Helper function to extract discount value from deal card
+        function extractDiscountValue(card) {
+            const discountElement = card.querySelector('.discount');
+            if (!discountElement) return 0;
+            
+            const discountText = discountElement.textContent.trim();
+            const match = discountText.match(/(\d+(?:\.\d+)?)/);
+            return match ? parseFloat(match[1]) : 0;
+        }
+        
+        // Helper function to extract price value from deal card
+        function extractPrice(card) {
+            const priceElement = card.querySelector('.price');
+            if (!priceElement) return Number.MAX_VALUE;
+            
+            const priceText = priceElement.textContent.replace(/[^\d.]/g, '');
+            return parseFloat(priceText) || Number.MAX_VALUE;
+        }
+        
+        // Helper function to extract rating value from deal card
+        function extractRating(card) {
+            const ratingElement = card.querySelector('.rating-text');
+            if (!ratingElement) return 0;
+            
+            const ratingText = ratingElement.textContent.trim();
+            const match = ratingText.match(/(\d+(?:\.\d+)?)/);
+            return match ? parseFloat(match[1]) : 0;
+        }
+        
+        // Function to reorder cards in the DOM based on sorted array
+        function reorderCardsInDOM(sortedCards) {
+            const dealsGrid = document.getElementById('dealsGrid');
+            if (!dealsGrid) return;
+            
+            // Create document fragment for efficient DOM manipulation
+            const fragment = document.createDocumentFragment();
+            
+            // Append sorted cards to fragment
+            sortedCards.forEach(card => {
+                fragment.appendChild(card);
+            });
+            
+            // Clear the grid and append sorted cards
+            const adItems = dealsGrid.querySelectorAll('.ad-grid-item');
+            dealsGrid.innerHTML = '';
+            
+            // Re-add ad items at appropriate positions
+            let cardIndex = 0;
+            sortedCards.forEach((card, index) => {
+                // Insert ad banner every 6 deals
+                if (index > 0 && index % 6 === 0 && cardIndex < adItems.length) {
+                    dealsGrid.appendChild(adItems[cardIndex]);
+                    cardIndex++;
+                }
+                dealsGrid.appendChild(card);
+            });
+        }
+        
+        // Country switching with AJAX
+        async function switchCountry(countryCode) {
+            const filterOverlay = document.getElementById('filterOverlay');
+            const filterLoading = document.getElementById('filterLoading');
+            const dealsGrid = document.getElementById('dealsGrid');
+            
+            try {
+                // Show loading states
+                filterOverlay.classList.add('active');
+                filterLoading.classList.add('show');
+                dealsGrid.classList.add('loading');
+                
+                // Update active country in menu
+                document.querySelectorAll('.country-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-country') === countryCode) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate(25);
+                }
+                
+                // Simulate API call (replace with actual endpoint)
+                const response = await fetch(`/api/deals/${countryCode}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Animate out current deals
+                await hideAllCards('scale');
+                
+                // Update deals grid with new content
+                updateDealsGrid(data.deals);
+                
+                // Update page metadata
+                updatePageMetadata(data.metadata);
+                
+                // Update URL
+                const url = new URL(window.location);
+                url.searchParams.set('country', countryCode);
+                history.pushState(null, '', url);
+                
+                // Animate in new deals
+                setTimeout(() => {
+                    const newCards = document.querySelectorAll('.deal-card');
+                    showCards(Array.from(newCards), 'scale');
+                }, 100);
+                
+                // Track country change
+                if (window.trackEvent) {
+                    trackEvent('Country', 'change', countryCode);
+                }
+                
+                // Show success message
+                showNotification(`Switched to ${getCountryName(countryCode)}`, 'success');
+                
+            } catch (error) {
+                console.error('Error switching country:', error);
+                showNotification('Failed to load deals for this country', 'error');
+                
+                // Revert active country
+                document.querySelectorAll('.country-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector('.country-item[data-country="in"]').classList.add('active');
+                
+            } finally {
+                // Hide loading states
+                setTimeout(() => {
+                    filterOverlay.classList.remove('active');
+                    filterLoading.classList.remove('show');
+                    dealsGrid.classList.remove('loading');
+                }, 500);
+            }
+        }
+        
+        // Hide all cards
+        function hideAllCards(animationType = 'fade') {
+            const cards = document.querySelectorAll('.deal-card');
+            return hideCards(Array.from(cards), animationType);
+        }
+        
+        // Update deals grid with new content
+        function updateDealsGrid(deals) {
+            const dealsGrid = document.getElementById('dealsGrid');
+            
+            // Generate new deals HTML (you would typically get this from the server)
+            let dealsHTML = '';
+            
+            if (deals && deals.length > 0) {
+                deals.forEach((deal, index) => {
+                    dealsHTML += generateDealCardHTML(deal, index);
+                });
+            } else {
+                dealsHTML = '<div class="empty-state"><div class="empty-icon"><i class="fas fa-shopping-cart"></i></div><h3>No deals found</h3><p>No deals available for this region yet.</p></div>';
+            }
+            
+            dealsGrid.innerHTML = dealsHTML;
+            
+            // Re-initialize intersection observer for new cards
+            if ('IntersectionObserver' in window) {
+                setTimeout(() => {
+                    document.querySelectorAll('.deal-card').forEach(card => {
+                        if (animationObserver) {
+                            animationObserver.observe(card);
+                        }
+                    });
+                }, 100);
+            }
+        }
+        
+        // Generate deal card HTML (simplified version)
+        function generateDealCardHTML(deal, index) {
+            return `
+                <article class="deal-card" 
+                         tabindex="0"
+                         role="article"
+                         data-marketplace="${(deal.marketplace || 'amazon').toLowerCase()}" 
+                         data-category="${(deal.category || '').toLowerCase()}"
+                         data-title="${(deal.title || deal.name || '').toLowerCase()}" 
+                         data-brand="${(deal.brand || '').toLowerCase()}"
+                         data-rank="${deal.rank || index + 1}">
+                    
+                    <div class="card-image">
+                        ${deal.image ? `<img src="${deal.image}" alt="${deal.title || deal.name}" class="product-img" loading="lazy">` : '<div class="product-img" style="display: flex; align-items: center; justify-content: center; color: #ccc;"><i class="fas fa-image" style="font-size: 32px;"></i></div>'}
+                        
+                        ${deal.discount && parseInt(deal.discount) >= 50 ? `<div class="discount-badge">${deal.discount}% OFF</div>` : ''}
+                        
+                        <div class="marketplace-icon">
+                            <i class="${deal.marketplace === 'Flipkart' ? 'fas fa-store' : 'fab fa-amazon'}" style="color: ${deal.marketplace === 'Flipkart' ? 'var(--flipkart-color)' : 'var(--amazon-color)'};font-size:12px;"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="product-name">${deal.title || deal.name}</div>
+                        ${deal.brand ? `<div class="product-brand">${deal.brand}</div>` : ''}
+                        
+                        <div class="price-section">
+                            <div class="price-row">
+                                <span class="price">₹${deal.salePrice || deal.price}</span>
+                                ${deal.mrp && deal.salePrice && deal.mrp !== deal.salePrice ? `<span class="mrp">₹${deal.mrp}</span>` : ''}
+                            </div>
+                            ${deal.discount ? `<div class="discount">${deal.discount}% OFF</div>` : ''}
+                        </div>
+                        
+                        <button class="buy-now-btn" onclick="buyNow('${deal.url || deal.link}', event)">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Buy Now</span>
+                        </button>
+                        
+                        ${deal.category ? `<div class="category-tag">${deal.category}</div>` : ''}
+                    </div>
+                </article>
+            `;
+        }
+        
+        // Update page metadata
+        function updatePageMetadata(metadata) {
+            if (metadata) {
+                if (metadata.title) {
+                    document.title = metadata.title;
+                }
+                if (metadata.description) {
+                    const metaDesc = document.querySelector('meta[name="description"]');
+                    if (metaDesc) metaDesc.setAttribute('content', metadata.description);
+                }
+            }
+        }
+        
+        // Get country name from code
+        function getCountryName(countryCode) {
+            const countryNames = {
+                'in': 'India',
+                'us': 'United States',
+                'uk': 'United Kingdom',
+                'ca': 'Canada',
+                'au': 'Australia'
+            };
+            return countryNames[countryCode] || countryCode.toUpperCase();
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="notification-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // Style notification
+            Object.assign(notification.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                background: type === 'success' ? '#27a844' : type === 'error' ? '#dc3545' : '#17a2b8',
+                color: 'white',
+                padding: '12px 16px',
+                borderRadius: '8px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                zIndex: '2002',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                maxWidth: '300px',
+                animation: 'slideInFromRight 0.3s ease'
+            });
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.animation = 'slideOutToRight 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 3000);
+        }
+
+
+        // Pull to refresh
+        let startY = 0;
+        let currentY = 0;
+        let pullChange = 0;
+        let pullThreshold = 80;
+        let isRefreshing = false;
+
+        document.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].pageY;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (isRefreshing) return;
+            
+            currentY = e.touches[0].pageY;
+            pullChange = currentY - startY;
+            
+            if (pullChange > 0 && window.scrollY === 0) {
+                e.preventDefault();
+                const refreshIndicator = document.getElementById('refreshIndicator');
+                
+                if (pullChange > pullThreshold) {
+                    refreshIndicator.classList.add('visible');
+                    if (navigator.vibrate) navigator.vibrate(5);
+                } else {
+                    refreshIndicator.classList.remove('visible');
+                }
+            }
+        });
+
+        document.addEventListener('touchend', () => {
+            if (isRefreshing) return;
+            
+            const refreshIndicator = document.getElementById('refreshIndicator');
+            
+            if (pullChange > pullThreshold) {
+                isRefreshing = true;
+                refreshIndicator.style.animation = 'spin 1s linear infinite';
+                
+                // Haptic feedback
+                if (navigator.vibrate) navigator.vibrate(50);
+                
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            }
+            
+            refreshIndicator.classList.remove('visible');
+            pullChange = 0;
+        });
+
+        // Open deal with smooth transition
+        function openDeal(link) {
+            if (link && link !== "Link not found") {
+                // Add loading state
+                const card = event.target.closest('.deal-card');
+                card.style.opacity = '0.7';
+                card.style.transform = 'scale(0.98)';
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate(20);
+                }
+                
+                // Open link
+                window.open(link, '_blank');
+                
+                // Reset state
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }
+
+        // Buy Now function for the Buy Now button
+        function buyNow(link, event) {
+            // Prevent event bubbling to parent elements
+            event.stopPropagation();
+            
+            if (link && link !== "Link not found") {
+                // Add loading state to the button
+                const button = event.target.closest('.buy-now-btn');
+                const originalText = button.innerHTML;
+                
+                // Show loading state
+                button.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Opening...</span>';
+                button.disabled = true;
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate(30);
+                }
+                
+                // Track the purchase intent
+                if (window.trackEvent) {
+                    const dealCard = button.closest('.deal-card');
+                    const category = dealCard.getAttribute('data-category') || 'unknown';
+                    const marketplace = dealCard.getAttribute('data-marketplace') || 'unknown';
+                    trackEvent('Purchase', 'buy_now_click', `${marketplace}-${category}`);
+                }
+                
+                // Open link in new tab
+                window.open(link, '_blank');
+                
+                // Reset button state after a delay
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }, 1000);
+            } else {
+                // Show error state for invalid links
+                const button = event.target.closest('.buy-now-btn');
+                const originalText = button.innerHTML;
+                
+                button.innerHTML = '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i><span>Link Error</span>';
+                button.style.background = '#dc3545';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 2000);
+            }
+        }
+
+        // Add CSS animations dynamically for better performance
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px) scale(0.9); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0) scale(1); }
+                to { opacity: 0; transform: translateY(-20px) scale(0.9); }
+            }
+            
+            @keyframes spin {
+                from { transform: translateX(-50%) rotate(0deg); }
+                to { transform: translateX(-50%) rotate(360deg); }
+            }
+            
+            @keyframes slideInFromRight {
+                from { opacity: 0; transform: translateX(100%); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            
+            @keyframes slideOutToRight {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(100%); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize from URL parameters
+        function initializeFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            const country = urlParams.get('country');
+            
+            // Set active category
+            if (category && category !== 'all') {
+                const categoryTab = document.querySelector(`[data-filter="${category}"]`);
+                if (categoryTab) {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.menu-item[data-filter]').forEach(m => m.classList.remove('active'));
+                    
+                    categoryTab.classList.add('active');
+                    const menuItem = document.querySelector(`.menu-item[data-filter="${category}"]`);
+                    if (menuItem) menuItem.classList.add('active');
+                    
+                    // Apply filter without animation on initial load
+                    setTimeout(() => filterDeals(category, 'fade'), 100);
+                }
+            }
+            
+            // Set active country
+            if (country && country !== 'in') {
+                const countryItem = document.querySelector(`.country-item[data-country="${country}"]`);
+                if (countryItem) {
+                    document.querySelectorAll('.country-item').forEach(c => c.classList.remove('active'));
+                    countryItem.classList.add('active');
+                }
+            }
+        }
+
+        // Performance optimization - Intersection Observer for animations
+        let animationObserver = null;
+        if ('IntersectionObserver' in window) {
+            animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = `fadeIn 0.6s ease ${index * 0.1}s both`;
+                        animationObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe all deal cards for entrance animations
+            setTimeout(() => {
+                document.querySelectorAll('.deal-card').forEach(card => {
+                    animationObserver.observe(card);
+                });
+            }, 100);
+        }
+
+        // Open ad with smooth transition
+        function openAd(url) {
+            // Add loading state to clicked ad
+            const ad = event.target.closest('.ad-banner');
+            if (ad) {
+                ad.style.opacity = '0.8';
+                ad.style.transform = 'scale(0.98)';
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate(30);
+                }
+                
+                // Open ad link
+                window.open(url, '_blank');
+                
+                // Reset state
+                setTimeout(() => {
+                    ad.style.opacity = '1';
+                    ad.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }
+
+        // Initialize based on URL
+        window.addEventListener('load', () => {
+            const path = window.location.pathname;
+            if (path.includes('flipkart')) {
+                document.querySelector('[data-filter="flipkart"]').click();
+            } else if (path.includes('amazon')) {
+                document.querySelector('[data-filter="amazon"]').click();
+            }
+        });
+        
+        // ===== Analytics & Consent Management =====
+        
+        // Check if consent was previously given
+        function checkConsent() {
+            const consent = localStorage.getItem('cookieConsent');
+            if (!consent) {
+                // Show consent modal after a short delay
+                setTimeout(() => {
+                    showConsentModal();
+                }, 2000);
+            } else {
+                const consentData = JSON.parse(consent);
+                initializeAnalytics(consentData);
+            }
+        }
+        
+        function showConsentModal() {
+            const modal = document.getElementById('consentModal');
+            modal.style.display = 'block';
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 100);
+        }
+        
+        function hideConsentModal() {
+            const modal = document.getElementById('consentModal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        function acceptCookies() {
+            const consent = {
+                essential: true,
+                analytics: true,
+                marketing: true,
+                timestamp: Date.now()
+            };
+            saveConsent(consent);
+            initializeAnalytics(consent);
+            hideConsentModal();
+            
+            // Track consent acceptance
+            if (window.gtag) {
+                gtag('event', 'consent_given', {
+                    consent_type: 'accept_all'
+                });
+            }
+        }
+        
+        function rejectCookies() {
+            const consent = {
+                essential: true,
+                analytics: false,
+                marketing: false,
+                timestamp: Date.now()
+            };
+            saveConsent(consent);
+            initializeAnalytics(consent);
+            hideConsentModal();
+            
+            // Track consent rejection
+            console.log('Cookies rejected - minimal tracking enabled');
+        }
+        
+        function toggleSettings() {
+            const details = document.getElementById('consentDetails');
+            details.classList.toggle('show');
+        }
+        
+        function saveCustomSettings() {
+            const consent = {
+                essential: true, // Always required
+                analytics: document.getElementById('analytics').checked,
+                marketing: document.getElementById('marketing').checked,
+                timestamp: Date.now()
+            };
+            saveConsent(consent);
+            initializeAnalytics(consent);
+            hideConsentModal();
+            
+            // Track custom consent
+            if (window.gtag && consent.analytics) {
+                gtag('event', 'consent_given', {
+                    consent_type: 'custom',
+                    analytics: consent.analytics,
+                    marketing: consent.marketing
+                });
+            }
+        }
+        
+        function saveConsent(consent) {
+            localStorage.setItem('cookieConsent', JSON.stringify(consent));
+        }
+        
+        function initializeAnalytics(consent) {
+            if (consent.analytics) {
+                // Initialize Google Analytics
+                // Uncomment and configure when ready to use:
+                /*
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'GA_MEASUREMENT_ID', {
+                    analytics_storage: 'granted',
+                    ad_storage: consent.marketing ? 'granted' : 'denied'
+                });
+                */
+                
+                // Stub analytics tracking for now
+                window.trackEvent = function(category, action, label) {
+                    console.log('Analytics Event:', { category, action, label });
+                    // if (window.gtag) {
+                    //     gtag('event', action, {
+                    //         event_category: category,
+                    //         event_label: label
+                    //     });
+                    // }
+                };
+                
+                // Track page view
+                trackEvent('Page', 'view', window.location.pathname);
+                
+                // Track deal clicks
+                document.addEventListener('click', (e) => {
+                    const dealCard = e.target.closest('.deal-card');
+                    if (dealCard) {
+                        const category = dealCard.getAttribute('data-category') || 'unknown';
+                        const marketplace = dealCard.getAttribute('data-marketplace') || 'unknown';
+                        trackEvent('Deal', 'click', `${marketplace}-${category}`);
+                    }
+                    
+                    const adBanner = e.target.closest('.ad-banner');
+                    if (adBanner) {
+                        trackEvent('Ad', 'click', adBanner.classList.contains('top-promo') ? 'top-promo' : 'in-content');
+                    }
+                });
+                
+                
+                // Track category filtering
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const filter = e.target.getAttribute('data-filter');
+                        trackEvent('Filter', 'category', filter);
+                    });
+                });
+            }
+            
+            if (consent.marketing) {
+                // Initialize marketing/advertising cookies
+                // This is where you'd load AdSense, Facebook Pixel, etc.
+                console.log('Marketing tracking enabled');
+            }
+        }
+        
+        // Utility function for debouncing
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        // ===== Header Scroll Behavior =====
+        
+        let lastScrollY = window.scrollY;
+        let ticking = false;
+        
+        function updateHeader() {
+            const header = document.getElementById('header');
+            const hamburger = document.getElementById('hamburger');
+            const currentScrollY = window.scrollY;
+            
+            // Add scrolled class when scrolled down
+            if (currentScrollY > 10) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Hide header when scrolling down, show when scrolling up
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                // Scrolling down & past header height
+                header.classList.add('hidden');
+            } else if (currentScrollY < lastScrollY) {
+                // Scrolling up
+                header.classList.remove('hidden');
+            }
+            
+            lastScrollY = currentScrollY;
+            ticking = false;
+        }
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', requestTick);
+        
+        // ===== Hamburger Side Menu =====
+        
+        const hamburger = document.getElementById('hamburger');
+        const sideMenu = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuClose = document.getElementById('menuClose');
+        const themeToggle = document.getElementById('themeToggle');
+        let isMenuOpen = false;
+        let isDarkTheme = false;
+        
+        // Open/close menu function
+        function toggleMenu(open = null) {
+            isMenuOpen = open !== null ? open : !isMenuOpen;
+            
+            // Update hamburger animation
+            hamburger.classList.toggle('active', isMenuOpen);
+            
+            // Show/hide menu and overlay
+            sideMenu.classList.toggle('active', isMenuOpen);
+            menuOverlay.classList.toggle('active', isMenuOpen);
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+            
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(isMenuOpen ? 20 : 10);
+            }
+            
+            // Track menu usage
+            if (window.trackEvent) {
+                trackEvent('Menu', isMenuOpen ? 'open' : 'close', 'hamburger');
+            }
+        }
+        
+        // Hamburger click handler
+        hamburger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            toggleMenu();
+        });
+        
+        // Menu close button
+        menuClose.addEventListener('click', function() {
+            toggleMenu(false);
+        });
+        
+        // Overlay click to close
+        menuOverlay.addEventListener('click', function() {
+            toggleMenu(false);
+        });
+        
+        // Theme toggle functionality
+        function toggleTheme() {
+            isDarkTheme = !isDarkTheme;
+            document.body.classList.toggle('dark-theme', isDarkTheme);
+            themeToggle.classList.toggle('active', isDarkTheme);
+            
+            // Save theme preference
+            localStorage.setItem('darkTheme', isDarkTheme);
+            
+            // Haptic feedback
+            if (navigator.vibrate) {
+                navigator.vibrate(15);
+            }
+            
+            // Track theme change
+            if (window.trackEvent) {
+                trackEvent('Theme', 'toggle', isDarkTheme ? 'dark' : 'light');
+            }
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // Menu item click handlers for categories
+        document.querySelectorAll('.menu-item[data-filter]').forEach(item => {
+            item.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active states
+                document.querySelectorAll('.menu-item[data-filter]').forEach(mi => mi.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Also update nav tabs
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    if (tab.getAttribute('data-filter') === filter) {
+                        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                    }
+                });
+                
+                // Filter deals with random animation type for variety
+                const animationTypes = ['fade', 'slide', 'scale'];
+                const randomAnimation = animationTypes[Math.floor(Math.random() * animationTypes.length)];
+                filterDeals(filter, randomAnimation);
+                
+                // Close menu after selection
+                toggleMenu(false);
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+                
+                // Track menu category selection
+                if (window.trackEvent) {
+                    trackEvent('Menu', 'category_select', filter);
+                }
+            });
+        });
+        
+        // Country item click handlers
+        document.querySelectorAll('.country-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const countryCode = this.getAttribute('data-country');
+                const currentActive = document.querySelector('.country-item.active');
+                
+                // Don't switch if same country
+                if (currentActive && currentActive.getAttribute('data-country') === countryCode) {
+                    return;
+                }
+                
+                // Close menu
+                toggleMenu(false);
+                
+                // Switch country
+                switchCountry(countryCode);
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && isMenuOpen) {
+                toggleMenu(false);
+            }
+        });
+        
+        // Prevent menu close when clicking inside menu
+        sideMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Initialize theme from localStorage
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('darkTheme');
+            if (savedTheme === 'true') {
+                isDarkTheme = true;
+                document.body.classList.add('dark-theme');
+                themeToggle.classList.add('active');
+            }
+        }
+        
+        // Swipe to open menu (optional)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isSwiping = false;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isSwiping = true;
+        });
+        
+        document.addEventListener('touchmove', function(e) {
+            if (!isSwiping) return;
+            
+            const touchCurrentX = e.touches[0].clientX;
+            const touchCurrentY = e.touches[0].clientY;
+            const deltaX = touchCurrentX - touchStartX;
+            const deltaY = touchCurrentY - touchStartY;
+            
+            // Check if it's a horizontal swipe from left edge
+            if (Math.abs(deltaX) > Math.abs(deltaY) && 
+                touchStartX < 50 && 
+                deltaX > 100 && 
+                !isMenuOpen) {
+                toggleMenu(true);
+                isSwiping = false;
+            }
+            
+            // Swipe right to close menu
+            if (Math.abs(deltaX) > Math.abs(deltaY) && 
+                deltaX < -100 && 
+                isMenuOpen) {
+                toggleMenu(false);
+                isSwiping = false;
+            }
+        });
+        
+        document.addEventListener('touchend', function() {
+            isSwiping = false;
+        });
+        
+        // Initialize theme on page load
+        initializeTheme();
+        
+        // ===== Banner Close Functionality =====
+        
+        function closeBanner() {
+            const banner = document.getElementById('headerBanner');
+            if (banner) {
+                // Add closing animation
+                banner.classList.add('closing');
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate(15);
+                }
+                
+                // Remove banner after animation
+                setTimeout(() => {
+                    banner.style.display = 'none';
+                    
+                    // Adjust body padding to account for removed banner
+                    adjustBodyPadding();
+                    
+                    // Store banner dismissal in localStorage
+                    localStorage.setItem('headerBannerDismissed', Date.now());
+                    
+                    // Track banner dismissal
+                    if (window.trackEvent) {
+                        trackEvent('Banner', 'dismiss', 'header-banner');
+                    }
+                }, 300);
+            }
+        }
+        
+        // Check if banner was previously dismissed (within last 24 hours)
+        function checkBannerDismissal() {
+            const dismissed = localStorage.getItem('headerBannerDismissed');
+            if (dismissed) {
+                const dismissedTime = parseInt(dismissed);
+                const now = Date.now();
+                const oneDay = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+                
+                // If dismissed within last 24 hours, hide banner
+                if (now - dismissedTime < oneDay) {
+                    const banner = document.getElementById('headerBanner');
+                    if (banner) {
+                        banner.style.display = 'none';
+                        adjustBodyPadding();
+                    }
+                }
+            }
+        }
+        
+        // ===== Body Padding for Fixed Header =====
+        
+        // Add top padding to body to account for fixed header
+        function adjustBodyPadding() {
+            const header = document.getElementById('header');
+            const banner = document.getElementById('headerBanner');
+            const navTabs = document.querySelector('.nav-tabs');
+            const content = document.querySelector('.content');
+            
+            const headerHeight = header.offsetHeight;
+            const bannerHeight = banner && banner.style.display !== 'none' ? banner.offsetHeight : 0;
+            const tabsHeight = navTabs.offsetHeight;
+            
+            // Set top padding for content to prevent overlap
+            const totalOffset = headerHeight + bannerHeight + tabsHeight;
+            content.style.paddingTop = totalOffset + 'px';
+        }
+        
+        // Adjust padding on load and resize
+        window.addEventListener('load', adjustBodyPadding);
+        window.addEventListener('resize', adjustBodyPadding);
+        
+        // Initialize consent check when DOM is loaded
+        document.addEventListener('DOMContentLoaded', checkConsent);
+        
+        // Initialize if already loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                checkConsent();
+                checkBannerDismissal();
+                initializeFromURL();
+            });
+        } else {
+            checkConsent();
+            checkBannerDismissal();
+            initializeFromURL();
+        }
+        
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(e) {
+            initializeFromURL();
+        });
+    </script>
+</body>
+</html>
